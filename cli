@@ -22,7 +22,7 @@ setup() {
     # Activate virtual environment and install dependencies
     echo "Installing dependencies..."
     source .venv/bin/activate
-    uv pip install maturin
+    uv pip install maturin rustimport
     
     # Build the Rust library
     echo "Building Rust library..."
@@ -53,6 +53,13 @@ run_rust() {
     source .venv/bin/activate
     RUSTFLAGS="-C link-arg=-undefined -C link-arg=dynamic_lookup -C link-args=-Wl,-install_name,@rpath/fib_rs.cpython-312-darwin.so" \
     cargo run --release --example rust_example
+}
+
+# Function to run Rustimport example
+run_rustimport() {
+    echo "Running Rustimport example..."
+    source .venv/bin/activate
+    python examples/rustimport_example.py
 }
 
 # Main command handling

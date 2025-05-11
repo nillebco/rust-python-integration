@@ -7,3 +7,11 @@ In this example I just compile a sample fibonacci implementation (not really a g
 I provide the sample shell scripts to reproduce the experience, and I provide a way faster implementation in pure python (just to refresh the university courses).
 
 Have fun, hope this helps!
+
+## references
+
+- https://pyo3.rs/v0.24.2/building-and-distribution#manual-builds
+- https://github.com/PyO3/pyo3/discussions/2271
+- https://github.com/PyO3/pyo3/issues/1800
+- https://docs.astral.sh/uv/reference/cli/#uv-venv
+- https://github.com/mityax/rustimport
