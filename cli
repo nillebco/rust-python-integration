@@ -1,0 +1,72 @@
+#!/bin/bash
+
+# Function to display usage
+usage() {
+    echo "Usage: ./cli <command>"
+    echo "Commands:"
+    echo "  setup         - Install virtual environment and build the Rust library"
+    echo "  run-python    - Run example.py using the virtual environment"
+    exit 1
+}
+
+# Function to handle setup
+setup() {
+    echo "Setting up virtual environment and building library..."
+    
+    # Create virtual environment if it doesn't exist
+    if [ ! -d ".venv" ]; then
+        echo "Creating virtual environment..."
+        uv venv
+    fi
+    
+    # Activate virtual environment and install dependencies
+    echo "Installing dependencies..."
+    source .venv/bin/activate
+    uv pip install maturin
+    
+    # Build the Rust library
+    echo "Building Rust library..."
+    maturin develop
+    
+    echo "Setup complete!"
+}
+
+# Function to run Python example
+run_python() {
+    if [ ! -d ".venv" ]; then
+        echo "Virtual environment not found. Please run './cli setup' first."
+        exit 1
+    fi
+
+    echo "Running example.py..."
+    source .venv/bin/activate
+    python examples/python_example.py
+
+    echo "Running fib_cached.py..."
+    source .venv/bin/activate
+    python examples/fib_cached.py
+}
+
+# Function to run Rust example
+run_rust() {
+    echo "Running Rust example..."
+    source .venv/bin/activate
+    RUSTFLAGS="-C link-arg=-undefined -C link-arg=dynamic_lookup -C link-args=-Wl,-install_name,@rpath/fib_rs.cpython-312-darwin.so" \
+    cargo run --release --example rust_example
+}
+
+# Main command handling
+case "$1" in
+    "setup")
+        setup
+        ;;
+    "run-python")
+        run_python
+        ;;
+    "run-rust")
+        run_rust
+        ;;
+    *)
+        usage
+        ;;
+esac 

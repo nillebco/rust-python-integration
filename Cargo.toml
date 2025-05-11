@@ -1,0 +1,16 @@
+[package]
+name = "fib"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "fib_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.24.2", features = ["extension-module"] }
+
+[[example]]
+name = "rust_example"
+path = "examples/rust_example.rs"
+dependencies = { fib_rs = { path = "." } }

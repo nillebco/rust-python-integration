@@ -1,0 +1,311 @@
+fib on 🌱 main [?] is 📦 v0.1.0 via 🐍 v3.12.10 via 🦀 v1.86.0 
+❯ cargo build --release --verbose   
+warning: unused manifest key: example.0.dependencies
+       Fresh unicode-ident v1.0.18
+       Fresh autocfg v1.4.0
+       Fresh heck v0.5.0
+       Fresh unindent v0.2.4
+       Fresh cfg-if v1.0.0
+       Fresh indoc v2.0.6
+       Fresh once_cell v1.21.3
+       Fresh target-lexicon v0.13.2
+       Fresh proc-macro2 v1.0.95
+       Fresh libc v0.2.172
+       Fresh quote v1.0.40
+       Fresh memoffset v0.9.1
+       Fresh pyo3-build-config v0.24.2
+       Fresh syn v2.0.101
+       Fresh pyo3-macros-backend v0.24.2
+       Fresh pyo3-ffi v0.24.2
+       Fresh pyo3-macros v0.24.2
+       Fresh pyo3 v0.24.2
+   Compiling fib v0.1.0 (/Users/nilleb/dev/learnrs/fib)
+     Running `rustc --crate-name fib_rs --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type cdylib --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=569f6ca32509d91f --out-dir /Users/nilleb/dev/learnrs/fib/target/release/deps -C strip=debuginfo -L dependency=/Users/nilleb/dev/learnrs/fib/target/release/deps --extern pyo3=/Users/nilleb/dev/learnrs/fib/target/release/deps/libpyo3-0ae8e1c64b63ced9.rlib`
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-Wl,-exported_symbols_list" "-Wl,/var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/rustcOsr2wF/list" "/var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/rustcOsr2wF/symbols.o" "<3 object files omitted>" "/Users/nilleb/dev/learnrs/fib/target/release/deps/{libpyo3-0ae8e1c64b63ced9.rlib,libcfg_if-aa376bb51732fb0e.rlib,libmemoffset-e6e9f5b2acdab63f.rlib,libonce_cell-2722098af43f9f27.rlib,libpyo3_ffi-2abec0d39488b6de.rlib,liblibc-c7bfecdbd9530ee7.rlib,libunindent-2f177e3e7b5774ff.rlib}.rlib" "<sysroot>/lib/rustlib/aarch64-apple-darwin/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,libcfg_if-*,liblibc-*,liballoc-*,librustc_std_workspace_core-*,libcore-*,libcompiler_builtins-*}.rlib" "-liconv" "-lSystem" "-lc" "-lm" "-arch" "arm64" "-mmacosx-version-min=15.4.1" "-o" "/Users/nilleb/dev/learnrs/fib/target/release/deps/libfib_rs.dylib" "-Wl,-dead_strip" "-dynamiclib" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Undefined symbols for architecture arm64:
+            "_PyBytes_AsString", referenced from:
+                pyo3::types::string::_$LT$impl$u20$pyo3..instance..Borrowed$LT$pyo3..types..string..PyString$GT$$GT$::to_string_lossy::hb80f67e0ee5a208f (.llvm.15410088088033999372) in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyBytes_Size", referenced from:
+                pyo3::types::string::_$LT$impl$u20$pyo3..instance..Borrowed$LT$pyo3..types..string..PyString$GT$$GT$::to_string_lossy::hb80f67e0ee5a208f (.llvm.15410088088033999372) in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyCMethod_New", referenced from:
+                pyo3::types::function::PyCFunction::internal_new::h56f5e56f8e8e6404 in libpyo3-0ae8e1c64b63ced9.rlib[6](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.03.rcgu.o)
+            "_PyErr_GetRaisedException", referenced from:
+                pyo3::err::PyErr::take::h8d8f2aa59ff1c233 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                std::sync::poison::once::Once::call_once::_$u7b$$u7b$closure$u7d$$u7d$::hac8684f63206729c in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyErr_GivenExceptionMatches", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyErr_NewExceptionWithDoc", referenced from:
+                pyo3::sync::GILOnceCell$LT$T$GT$::init::hcc66f3e23e5b0e30 in libpyo3-0ae8e1c64b63ced9.rlib[13](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.10.rcgu.o)
+            "_PyErr_Print", referenced from:
+                pyo3::err::panic_after_error::h181edd1a28b4f83b in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyErr_PrintEx", referenced from:
+                pyo3::err::PyErr::print_panic_and_unwind::h026f91e5e994d0ba in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyErr_SetObject", referenced from:
+                pyo3::err::err_state::raise_lazy::hb3c7981a2038e838 (.llvm.10480135091462917961) in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyErr_SetRaisedException", referenced from:
+                pyo3::err::err_state::PyErrState::restore::h80d4dd72230e9ae1 in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyErr_SetString", referenced from:
+                pyo3::err::err_state::raise_lazy::hb3c7981a2038e838 (.llvm.10480135091462917961) in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyErr_WriteUnraisable", referenced from:
+                pyo3::instance::python_format::hbdf778d13132d04e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..err..PyErr$u20$as$u20$core..fmt..Debug$GT$::fmt::h9c894f4fa6aa6fc0 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyEval_RestoreThread", referenced from:
+                core::ptr::drop_in_place$LT$pyo3..gil..SuspendGIL$GT$::h6d9e24e258268251 in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+                pyo3::err::err_state::PyErrState::make_normalized::ha7ad2685a0f11065 in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyEval_SaveThread", referenced from:
+                pyo3::err::err_state::PyErrState::make_normalized::ha7ad2685a0f11065 in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyExc_AttributeError", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyExc_BaseException", referenced from:
+                pyo3::sync::GILOnceCell$LT$T$GT$::init::hcc66f3e23e5b0e30 in libpyo3-0ae8e1c64b63ced9.rlib[13](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.10.rcgu.o)
+            "_PyExc_ImportError", referenced from:
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hb7d417aae387d897 in libpyo3-0ae8e1c64b63ced9.rlib[7](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.04.rcgu.o)
+            "_PyExc_OverflowError", referenced from:
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hb2d86002da86a77d in libpyo3-0ae8e1c64b63ced9.rlib[16](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.13.rcgu.o)
+            "_PyExc_SystemError", referenced from:
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.15410088088033999372) in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.13682382185709034245) in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.11059200107571615988) in libpyo3-0ae8e1c64b63ced9.rlib[6](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.03.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba in libpyo3-0ae8e1c64b63ced9.rlib[7](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.04.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.10480135091462917961) in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.7167744303084944114) in libpyo3-0ae8e1c64b63ced9.rlib[12](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.09.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.4781056570354441359) in libpyo3-0ae8e1c64b63ced9.rlib[13](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.10.rcgu.o)
+                ...
+            "_PyExc_TypeError", referenced from:
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h7e50c6e0c49e0c81 (.llvm.13682382185709034245) in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::ha2c26a8c1bc9e2c2 in libpyo3-0ae8e1c64b63ced9.rlib[8](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.05.rcgu.o)
+                pyo3::impl_::extract_argument::argument_extraction_error::h1d4efae462c57322 in libpyo3-0ae8e1c64b63ced9.rlib[8](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.05.rcgu.o)
+                pyo3::impl_::extract_argument::argument_extraction_error::h1d4efae462c57322 in libpyo3-0ae8e1c64b63ced9.rlib[8](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.05.rcgu.o)
+                pyo3::err::err_state::raise_lazy::hb3c7981a2038e838 (.llvm.10480135091462917961) in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyException_GetCause", referenced from:
+                pyo3::err::PyErr::cause::h539b351a7e34ce41 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                pyo3::err::PyErr::cause::h539b351a7e34ce41 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyException_GetTraceback", referenced from:
+                pyo3::err::PyErr::into_value::h3a86924ebe9662c7 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                _$LT$pyo3..err..PyErr$u20$as$u20$core..fmt..Debug$GT$::fmt::h9c894f4fa6aa6fc0 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyException_SetCause", referenced from:
+                pyo3::err::PyErr::set_cause::h7e39bf5726113abd in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyException_SetTraceback", referenced from:
+                pyo3::err::PyErr::into_value::h3a86924ebe9662c7 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyGILState_Ensure", referenced from:
+                pyo3_ffi::pystate::PyGILState_Ensure::hb9fffc79c907e5c3 in libpyo3_ffi-2abec0d39488b6de.rlib[3](pyo3_ffi-2abec0d39488b6de.pyo3_ffi.14573610d10afe47-cgu.0.rcgu.o)
+            "_PyGILState_Release", referenced from:
+                _$LT$pyo3..err..PyErr$u20$as$u20$core..fmt..Debug$GT$::fmt::h9c894f4fa6aa6fc0 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                _$LT$pyo3..err..PyErr$u20$as$u20$core..fmt..Debug$GT$::fmt::h9c894f4fa6aa6fc0 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                std::sync::poison::once::Once::call_once::_$u7b$$u7b$closure$u7d$$u7d$::hac8684f63206729c in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+                std::sync::poison::once::Once::call_once::_$u7b$$u7b$closure$u7d$$u7d$::hac8684f63206729c in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+                _$LT$pyo3..gil..GILGuard$u20$as$u20$core..ops..drop..Drop$GT$::drop::h40843ae61e29a963 in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "_PyImport_Import", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyInterpreterState_Get", referenced from:
+                pyo3::impl_::pymodule::ModuleDef::make_module::hd9722a3719496bc2 in libpyo3-0ae8e1c64b63ced9.rlib[7](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.04.rcgu.o)
+            "_PyInterpreterState_GetID", referenced from:
+                pyo3::impl_::pymodule::ModuleDef::make_module::hd9722a3719496bc2 in libpyo3-0ae8e1c64b63ced9.rlib[7](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.04.rcgu.o)
+            "_PyList_Append", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::add::inner::h01f0c98d08ea8498 in libpyo3-0ae8e1c64b63ced9.rlib[16](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.13.rcgu.o)
+            "_PyList_New", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyLong_AsLong", referenced from:
+                pyo3::conversions::std::num::_$LT$impl$u20$pyo3..conversion..FromPyObject$u20$for$u20$u8$GT$::extract_bound::h3df53de7dd6f45e2 in libpyo3-0ae8e1c64b63ced9.rlib[16](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.13.rcgu.o)
+            "_PyModule_Create2", referenced from:
+                pyo3::sync::GILOnceCell$LT$T$GT$::init::h8af8bff01b4ca68d in libpyo3-0ae8e1c64b63ced9.rlib[13](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.10.rcgu.o)
+            "_PyModule_GetNameObject", referenced from:
+                pyo3::types::function::PyCFunction::internal_new::h56f5e56f8e8e6404 in libpyo3-0ae8e1c64b63ced9.rlib[6](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.03.rcgu.o)
+            "_PyObject_CallNoArgs", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyObject_GetAttr", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::add_function::h197b48e843d32dd5 in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyObject_Repr", referenced from:
+                _$LT$pyo3..instance..Bound$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$::fmt::heec1cfdd813a2823 in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyObject_SetAttr", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::add::inner::h01f0c98d08ea8498 in libpyo3-0ae8e1c64b63ced9.rlib[16](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.13.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::add::inner::h01f0c98d08ea8498 in libpyo3-0ae8e1c64b63ced9.rlib[16](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.13.rcgu.o)
+            "_PyObject_Str", referenced from:
+                _$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$::fmt::hb21b4d5544236b74 in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$T$GT$$u20$as$u20$core..fmt..Display$GT$::fmt::hbf7058b7aaa07b24 in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..any..PyAny$GT$$u20$as$u20$pyo3..types..any..PyAnyMethods$GT$::str::h0cf3692891e8a1df in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyTraceBack_Print", referenced from:
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..traceback..PyTraceback$GT$$u20$as$u20$pyo3..types..traceback..PyTracebackMethods$GT$::format::h42a9697a80f07fee in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyTuple_New", referenced from:
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h9d8aabdfe6475563 in libpyo3-0ae8e1c64b63ced9.rlib[8](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.05.rcgu.o)
+                _$LT$T$u20$as$u20$pyo3..err..PyErrArguments$GT$::arguments::h99ef88e5cec293e4 in libpyo3-0ae8e1c64b63ced9.rlib[17](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.14.rcgu.o)
+            "_PyType_GetName", referenced from:
+                pyo3::instance::python_format::hbdf778d13132d04e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyType_GetQualName", referenced from:
+                _$LT$pyo3..err..PyDowncastErrorArguments$u20$as$u20$pyo3..err..PyErrArguments$GT$::arguments::h8c7b16d082c20cdb in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+            "_PyUnicode_AsEncodedString", referenced from:
+                pyo3::types::string::_$LT$impl$u20$pyo3..instance..Borrowed$LT$pyo3..types..string..PyString$GT$$GT$::to_string_lossy::hb80f67e0ee5a208f (.llvm.15410088088033999372) in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyUnicode_AsUTF8AndSize", referenced from:
+                pyo3::types::string::_$LT$impl$u20$pyo3..instance..Borrowed$LT$pyo3..types..string..PyString$GT$$GT$::to_str::hf7ddbf1f32dcdb05 in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                pyo3::types::string::_$LT$impl$u20$pyo3..instance..Borrowed$LT$pyo3..types..string..PyString$GT$$GT$::to_cow::h69f999b34cb969ab in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                pyo3::types::string::_$LT$impl$u20$pyo3..instance..Borrowed$LT$pyo3..types..string..PyString$GT$$GT$::to_string_lossy::hb80f67e0ee5a208f (.llvm.15410088088033999372) in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+            "_PyUnicode_FromStringAndSize", referenced from:
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.15410088088033999372) in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.13682382185709034245) in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                _$LT$pyo3..err..PyDowncastErrorArguments$u20$as$u20$pyo3..err..PyErrArguments$GT$::arguments::h8c7b16d082c20cdb in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba (.llvm.11059200107571615988) in libpyo3-0ae8e1c64b63ced9.rlib[6](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.03.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hb7d417aae387d897 in libpyo3-0ae8e1c64b63ced9.rlib[7](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.04.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hc1b37ead2536d0ba in libpyo3-0ae8e1c64b63ced9.rlib[7](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.04.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h9d8aabdfe6475563 in libpyo3-0ae8e1c64b63ced9.rlib[8](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.05.rcgu.o)
+                ...
+            "_PyUnicode_InternInPlace", referenced from:
+                pyo3::sync::GILOnceCell$LT$T$GT$::init::h266a7d5ac1188736 in libpyo3-0ae8e1c64b63ced9.rlib[13](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.10.rcgu.o)
+            "_Py_IsInitialized", referenced from:
+                std::sync::poison::once::Once::call_once_force::_$u7b$$u7b$closure$u7d$$u7d$::h0ea7a89cfb43c9b1 (.llvm.10480135091462917961) in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+                core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hd454d2d180cd9ecf (.llvm.10480135091462917961) in libpyo3-0ae8e1c64b63ced9.rlib[9](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.06.rcgu.o)
+            "__PyLong_FromByteArray", referenced from:
+                pyo3::conversions::std::num::fast_128bit_int_conversion::_$LT$impl$u20$pyo3..conversion..IntoPyObject$u20$for$u20$u128$GT$::into_pyobject::hb670624e42730697 in libpyo3-0ae8e1c64b63ced9.rlib[12](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.09.rcgu.o)
+            "__Py_Dealloc", referenced from:
+                pyo3::instance::python_format::hbdf778d13132d04e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                pyo3::instance::python_format::hbdf778d13132d04e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                pyo3::instance::python_format::hbdf778d13132d04e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                pyo3::instance::python_format::hbdf778d13132d04e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                _$LT$pyo3..instance..Bound$LT$pyo3..types..module..PyModule$GT$$u20$as$u20$pyo3..types..module..PyModuleMethods$GT$::index::h19bd0cb072ed244e in libpyo3-0ae8e1c64b63ced9.rlib[3](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.00.rcgu.o)
+                ...
+            "__Py_NoneStruct", referenced from:
+                pyo3::err::PyErr::cause::h539b351a7e34ce41 in libpyo3-0ae8e1c64b63ced9.rlib[4](pyo3-0ae8e1c64b63ced9.pyo3.17cd6775a0cfdeee-cgu.01.rcgu.o)
+          ld: symbol(s) not found for architecture arm64
+          clang: error: linker command failed with exit code 1 (use -v to see invocation)
+          
+
+error: could not compile `fib` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `rustc --crate-name fib_rs --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type cdylib --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=569f6ca32509d91f --out-dir /Users/nilleb/dev/learnrs/fib/target/release/deps -C strip=debuginfo -L dependency=/Users/nilleb/dev/learnrs/fib/target/release/deps --extern pyo3=/Users/nilleb/dev/learnrs/fib/target/release/deps/libpyo3-0ae8e1c64b63ced9.rlib` (exit status: 1)
+
+fib on 🌱 main [?] is 📦 v0.1.0 via 🐍 v3.12.10 via 🦀 v1.86.0 
+❯ maturin develop -v                          
+🔗 Found pyo3 bindings
+🐍 Found CPython 3.12 at /Users/nilleb/dev/learnrs/fib/.venv/bin/python
+warning: unused manifest key: example.0.dependencies
+       Fresh once_cell v1.21.3
+       Fresh unicode-ident v1.0.18
+       Fresh autocfg v1.4.0
+       Fresh heck v0.5.0
+       Fresh indoc v2.0.6
+       Fresh cfg-if v1.0.0
+       Fresh unindent v0.2.4
+       Fresh target-lexicon v0.13.2
+       Fresh proc-macro2 v1.0.95
+       Fresh libc v0.2.172
+       Dirty pyo3-build-config v0.24.2: the env variable PYO3_ENVIRONMENT_SIGNATURE changed
+   Compiling pyo3-build-config v0.24.2
+       Fresh quote v1.0.40
+       Fresh memoffset v0.9.1
+       Fresh syn v2.0.101
+     Running `/Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-build-config-c14d5c62235efc57/build-script-build`
+     Running `rustc --crate-name pyo3_build_config --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.24.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --cfg 'feature="default"' --cfg 'feature="extension-module"' --cfg 'feature="resolve-config"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("abi3", "abi3-py310", "abi3-py311", "abi3-py312", "abi3-py313", "abi3-py37", "abi3-py38", "abi3-py39", "default", "extension-module", "python3-dll-a", "resolve-config"))' -C metadata=e5b63f6068cba37b -C extra-filename=-a29c308df8e4ac2a --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/deps -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern once_cell=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libonce_cell-df601819f96d8b33.rmeta --extern target_lexicon=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libtarget_lexicon-4c16b5af1e482253.rmeta --cap-lints allow`
+       Dirty pyo3-macros-backend v0.24.2: dependency info changed
+   Compiling pyo3-macros-backend v0.24.2
+       Dirty pyo3-ffi v0.24.2: dependency info changed
+   Compiling pyo3-ffi v0.24.2
+       Dirty pyo3 v0.24.2: dependency info changed
+   Compiling pyo3 v0.24.2
+     Running `rustc --crate-name build_script_build --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-macros-backend-0.24.2/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type bin --emit=dep-info,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("experimental-async"))' -C metadata=1f9181fea15926cc -C extra-filename=-2894b83b997a102c --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-macros-backend-2894b83b997a102c -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern pyo3_build_config=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_build_config-a29c308df8e4ac2a.rlib --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.24.2/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type bin --emit=dep-info,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --cfg 'feature="default"' --cfg 'feature="extension-module"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("abi3", "abi3-py310", "abi3-py311", "abi3-py312", "abi3-py313", "abi3-py37", "abi3-py38", "abi3-py39", "default", "extension-module", "generate-import-lib"))' -C metadata=fa8e29f545264b2f -C extra-filename=-8496c4125c331150 --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-ffi-8496c4125c331150 -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern pyo3_build_config=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_build_config-a29c308df8e4ac2a.rlib --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.24.2/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type bin --emit=dep-info,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --cfg 'feature="default"' --cfg 'feature="extension-module"' --cfg 'feature="indoc"' --cfg 'feature="macros"' --cfg 'feature="pyo3-macros"' --cfg 'feature="unindent"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("abi3", "abi3-py310", "abi3-py311", "abi3-py312", "abi3-py313", "abi3-py37", "abi3-py38", "abi3-py39", "anyhow", "auto-initialize", "chrono", "chrono-tz", "default", "either", "experimental-async", "experimental-inspect", "extension-module", "eyre", "full", "generate-import-lib", "hashbrown", "indexmap", "indoc", "inventory", "jiff-02", "macros", "multiple-pymethods", "nightly", "num-bigint", "num-complex", "num-rational", "py-clone", "pyo3-macros", "rust_decimal", "serde", "smallvec", "unindent", "uuid"))' -C metadata=ccc1cee18eebf877 -C extra-filename=-30b6e38f4fb9a79d --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-30b6e38f4fb9a79d -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern pyo3_build_config=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_build_config-a29c308df8e4ac2a.rlib --cap-lints allow`
+     Running `/Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-macros-backend-2894b83b997a102c/build-script-build`
+     Running `/Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-ffi-8496c4125c331150/build-script-build`
+     Running `rustc --crate-name pyo3_macros_backend --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-macros-backend-0.24.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("experimental-async"))' -C metadata=1fc8e7999a138851 -C extra-filename=-513cf7b119bc3ed3 --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/deps -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern heck=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libheck-c5e326cb5fa9b30b.rmeta --extern proc_macro2=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libproc_macro2-da6039ce14e25c36.rmeta --extern pyo3_build_config=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_build_config-a29c308df8e4ac2a.rmeta --extern quote=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libquote-0ea15e697de00865.rmeta --extern syn=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libsyn-7d78b6efdb23e6ae.rmeta --cap-lints allow --cfg rustc_has_once_lock --cfg cargo_toml_lints --cfg rustc_has_extern_c_unwind --cfg invalid_from_utf8_lint --cfg c_str_lit --cfg diagnostic_namespace --cfg io_error_more --cfg fn_ptr_eq --check-cfg 'cfg(Py_LIMITED_API)' --check-cfg 'cfg(Py_GIL_DISABLED)' --check-cfg 'cfg(PyPy)' --check-cfg 'cfg(GraalPy)' --check-cfg 'cfg(py_sys_config, values("Py_DEBUG", "Py_REF_DEBUG", "Py_TRACE_REFS", "COUNT_ALLOCS"))' --check-cfg 'cfg(pyo3_disable_reference_pool)' --check-cfg 'cfg(pyo3_leak_on_drop_without_reference_pool)' --check-cfg 'cfg(Py_3_7)' --check-cfg 'cfg(Py_3_8)' --check-cfg 'cfg(Py_3_9)' --check-cfg 'cfg(Py_3_10)' --check-cfg 'cfg(Py_3_11)' --check-cfg 'cfg(Py_3_12)' --check-cfg 'cfg(Py_3_13)' --check-cfg 'cfg(Py_3_14)' --check-cfg 'cfg(rustc_has_once_lock)' --check-cfg 'cfg(cargo_toml_lints)' --check-cfg 'cfg(rustc_has_extern_c_unwind)' --check-cfg 'cfg(invalid_from_utf8_lint)' --check-cfg 'cfg(c_str_lit)' --check-cfg 'cfg(diagnostic_namespace)' --check-cfg 'cfg(io_error_more)' --check-cfg 'cfg(fn_ptr_eq)'`
+     Running `/Users/nilleb/dev/learnrs/fib/target/debug/build/pyo3-30b6e38f4fb9a79d/build-script-build`
+     Running `rustc --crate-name pyo3_ffi --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-ffi-0.24.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --cfg 'feature="default"' --cfg 'feature="extension-module"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("abi3", "abi3-py310", "abi3-py311", "abi3-py312", "abi3-py313", "abi3-py37", "abi3-py38", "abi3-py39", "default", "extension-module", "generate-import-lib"))' -C metadata=a394532408e09877 -C extra-filename=-462838ed86d7ba50 --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/deps -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern libc=/Users/nilleb/dev/learnrs/fib/target/debug/deps/liblibc-a015578d3d623503.rmeta --cap-lints allow --cfg Py_3_7 --cfg Py_3_8 --cfg Py_3_9 --cfg Py_3_10 --cfg Py_3_11 --cfg Py_3_12 --cfg rustc_has_once_lock --cfg cargo_toml_lints --cfg rustc_has_extern_c_unwind --cfg invalid_from_utf8_lint --cfg c_str_lit --cfg diagnostic_namespace --cfg io_error_more --cfg fn_ptr_eq --check-cfg 'cfg(Py_LIMITED_API)' --check-cfg 'cfg(Py_GIL_DISABLED)' --check-cfg 'cfg(PyPy)' --check-cfg 'cfg(GraalPy)' --check-cfg 'cfg(py_sys_config, values("Py_DEBUG", "Py_REF_DEBUG", "Py_TRACE_REFS", "COUNT_ALLOCS"))' --check-cfg 'cfg(pyo3_disable_reference_pool)' --check-cfg 'cfg(pyo3_leak_on_drop_without_reference_pool)' --check-cfg 'cfg(Py_3_7)' --check-cfg 'cfg(Py_3_8)' --check-cfg 'cfg(Py_3_9)' --check-cfg 'cfg(Py_3_10)' --check-cfg 'cfg(Py_3_11)' --check-cfg 'cfg(Py_3_12)' --check-cfg 'cfg(Py_3_13)' --check-cfg 'cfg(Py_3_14)' --check-cfg 'cfg(rustc_has_once_lock)' --check-cfg 'cfg(cargo_toml_lints)' --check-cfg 'cfg(rustc_has_extern_c_unwind)' --check-cfg 'cfg(invalid_from_utf8_lint)' --check-cfg 'cfg(c_str_lit)' --check-cfg 'cfg(diagnostic_namespace)' --check-cfg 'cfg(io_error_more)' --check-cfg 'cfg(fn_ptr_eq)'`
+       Dirty pyo3-macros v0.24.2: dependency info changed
+   Compiling pyo3-macros v0.24.2
+     Running `rustc --crate-name pyo3_macros --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-macros-0.24.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type proc-macro --emit=dep-info,link -C prefer-dynamic -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("experimental-async", "multiple-pymethods"))' -C metadata=3a72451efc356e98 -C extra-filename=-e9f4da9fe3dc56cb --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/deps -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern proc_macro2=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libproc_macro2-da6039ce14e25c36.rlib --extern pyo3_macros_backend=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_macros_backend-513cf7b119bc3ed3.rlib --extern quote=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libquote-0ea15e697de00865.rlib --extern syn=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libsyn-7d78b6efdb23e6ae.rlib --extern proc_macro --cap-lints allow`
+     Running `rustc --crate-name pyo3 --edition=2021 /Users/nilleb/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-0.24.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --warn=rust_2018_idioms '--warn=clippy::useless_transmute' '--warn=clippy::used_underscore_binding' --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn '--warn=clippy::unnecessary_wraps' '--warn=clippy::todo' --warn=rust_2021_prelude_collisions '--warn=clippy::manual_ok_or' '--warn=clippy::manual_assert' '--warn=clippy::let_unit_value' --warn=invalid_doc_attributes '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::explicit_iter_loop' '--warn=clippy::explicit_into_iter_loop' --warn=elided_lifetimes_in_paths '--warn=clippy::dbg_macro' '--warn=clippy::checked_conversions' '--warn=rustdoc::broken_intra_doc_links' '--warn=rustdoc::bare_urls' --cfg 'feature="default"' --cfg 'feature="extension-module"' --cfg 'feature="indoc"' --cfg 'feature="macros"' --cfg 'feature="pyo3-macros"' --cfg 'feature="unindent"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("abi3", "abi3-py310", "abi3-py311", "abi3-py312", "abi3-py313", "abi3-py37", "abi3-py38", "abi3-py39", "anyhow", "auto-initialize", "chrono", "chrono-tz", "default", "either", "experimental-async", "experimental-inspect", "extension-module", "eyre", "full", "generate-import-lib", "hashbrown", "indexmap", "indoc", "inventory", "jiff-02", "macros", "multiple-pymethods", "nightly", "num-bigint", "num-complex", "num-rational", "py-clone", "pyo3-macros", "rust_decimal", "serde", "smallvec", "unindent", "uuid"))' -C metadata=b37004efe6a7cb8a -C extra-filename=-3493577c2b3c6ada --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/deps -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern cfg_if=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libcfg_if-373681a9757d66a2.rmeta --extern indoc=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libindoc-a0573372f7184c2f.dylib --extern libc=/Users/nilleb/dev/learnrs/fib/target/debug/deps/liblibc-a015578d3d623503.rmeta --extern memoffset=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libmemoffset-bdfd663eb607c6a6.rmeta --extern once_cell=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libonce_cell-df601819f96d8b33.rmeta --extern pyo3_ffi=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_ffi-462838ed86d7ba50.rmeta --extern pyo3_macros=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3_macros-e9f4da9fe3dc56cb.dylib --extern unindent=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libunindent-d7babfeb3d9f8519.rmeta --cap-lints allow --cfg Py_3_7 --cfg Py_3_8 --cfg Py_3_9 --cfg Py_3_10 --cfg Py_3_11 --cfg Py_3_12 --cfg rustc_has_once_lock --cfg cargo_toml_lints --cfg rustc_has_extern_c_unwind --cfg invalid_from_utf8_lint --cfg c_str_lit --cfg diagnostic_namespace --cfg io_error_more --cfg fn_ptr_eq --check-cfg 'cfg(Py_LIMITED_API)' --check-cfg 'cfg(Py_GIL_DISABLED)' --check-cfg 'cfg(PyPy)' --check-cfg 'cfg(GraalPy)' --check-cfg 'cfg(py_sys_config, values("Py_DEBUG", "Py_REF_DEBUG", "Py_TRACE_REFS", "COUNT_ALLOCS"))' --check-cfg 'cfg(pyo3_disable_reference_pool)' --check-cfg 'cfg(pyo3_leak_on_drop_without_reference_pool)' --check-cfg 'cfg(Py_3_7)' --check-cfg 'cfg(Py_3_8)' --check-cfg 'cfg(Py_3_9)' --check-cfg 'cfg(Py_3_10)' --check-cfg 'cfg(Py_3_11)' --check-cfg 'cfg(Py_3_12)' --check-cfg 'cfg(Py_3_13)' --check-cfg 'cfg(Py_3_14)' --check-cfg 'cfg(rustc_has_once_lock)' --check-cfg 'cfg(cargo_toml_lints)' --check-cfg 'cfg(rustc_has_extern_c_unwind)' --check-cfg 'cfg(invalid_from_utf8_lint)' --check-cfg 'cfg(c_str_lit)' --check-cfg 'cfg(diagnostic_namespace)' --check-cfg 'cfg(io_error_more)' --check-cfg 'cfg(fn_ptr_eq)'`
+       Dirty fib v0.1.0 (/Users/nilleb/dev/learnrs/fib): the list of declared features changed
+   Compiling fib v0.1.0 (/Users/nilleb/dev/learnrs/fib)
+     Running `rustc --crate-name fib_rs --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --diagnostic-width=198 --crate-type cdylib --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=ff2582e2db27b20b --out-dir /Users/nilleb/dev/learnrs/fib/target/debug/deps -C incremental=/Users/nilleb/dev/learnrs/fib/target/debug/incremental -L dependency=/Users/nilleb/dev/learnrs/fib/target/debug/deps --extern pyo3=/Users/nilleb/dev/learnrs/fib/target/debug/deps/libpyo3-3493577c2b3c6ada.rlib -C link-arg=-undefined -C link-arg=dynamic_lookup -C 'link-args=-Wl,-install_name,@rpath/fib_rs.cpython-312-darwin.so'`
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.00s
+📦 Built wheel for CPython 3.12 to /var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/.tmp5L5EZ8/fib-0.1.0-cp312-cp312-macosx_15_0_arm64.whl
+✏️ Setting installed package as editable
+🛠 Installed fib-0.1.0
+
+
+❯ maturin develop -vv
+2025-05-11T19:00:08.743963Z DEBUG maturin: Found a virtualenv named .venv at /Users/nilleb/dev/learnrs/fib/.venv
+2025-05-11T19:00:08.774465Z  INFO into_build_context: maturin::build_options: close time.busy=708ns time.idle=1.71µs
+2025-05-11T19:00:08.774563Z DEBUG maturin::project_layout: Found pyproject.toml in working directory at "/Users/nilleb/dev/learnrs/fib/pyproject.toml"
+2025-05-11T19:00:08.774738Z DEBUG maturin::project_layout: Using cargo manifest path from working directory: "/Users/nilleb/dev/learnrs/fib/Cargo.toml"
+2025-05-11T19:00:08.774830Z DEBUG resolve_cargo_metadata: maturin::project_layout: Resolving cargo metadata from "/Users/nilleb/dev/learnrs/fib/Cargo.toml"
+2025-05-11T19:00:08.795567Z  INFO resolve_cargo_metadata: maturin::project_layout: close time.busy=20.7ms time.idle=458ns
+2025-05-11T19:00:08.795783Z DEBUG maturin::project_layout: Project layout resolved project_root=/Users/nilleb/dev/learnrs/fib python_dir=/Users/nilleb/dev/learnrs/fib rust_module=/Users/nilleb/dev/learnrs/fib/fib_rs python_module=Some("/Users/nilleb/dev/learnrs/fib/fib_rs") extension_name=fib_rs module_name=fib_rs
+🔗 Found pyo3 bindings
+2025-05-11T19:00:08.795831Z DEBUG maturin::build_options: Resolved bridge model: PyO3(PyO3 { crate_name: pyo3, version: Version { major: 0, minor: 24, patch: 2 }, abi3: None, metadata: Some(PyO3Metadata { cpython: PyO3VersionMetadata { min_minor: 7, max_minor: 13 }, pypy: PyO3VersionMetadata { min_minor: 9, max_minor: 11 } }) })
+2025-05-11T19:00:08.834795Z DEBUG check_executable: maturin::python_interpreter: Found CPython interpreter at /Users/nilleb/dev/learnrs/fib/.venv/bin/python executable=/Users/nilleb/dev/learnrs/fib/.venv/bin/python
+2025-05-11T19:00:08.834811Z  INFO check_executable: maturin::python_interpreter: close time.busy=14.8ms time.idle=1.46µs executable=/Users/nilleb/dev/learnrs/fib/.venv/bin/python
+🐍 Found CPython 3.12 at /Users/nilleb/dev/learnrs/fib/.venv/bin/python
+2025-05-11T19:00:08.850814Z DEBUG check_executable: maturin::python_interpreter: Found CPython interpreter at /Users/nilleb/dev/learnrs/fib/.venv/bin/python executable=/Users/nilleb/dev/learnrs/fib/.venv/bin/python
+2025-05-11T19:00:08.850830Z  INFO check_executable: maturin::python_interpreter: close time.busy=16.0ms time.idle=708ns executable=/Users/nilleb/dev/learnrs/fib/.venv/bin/python
+2025-05-11T19:00:08.868921Z DEBUG maturin::develop: Found uv binary in PATH version=uv 0.7.2 (Homebrew 2025-04-30)
+
+2025-05-11T19:00:08.868936Z  INFO install_dependencies: maturin::develop: close time.busy=1.17µs time.idle=875ns
+2025-05-11T19:00:08.869017Z DEBUG build_wheels: maturin::compile: Setting additional linker args for macOS: ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup", "-C", "link-args=-Wl,-install_name,@rpath/fib_rs.cpython-312-darwin.so"]
+2025-05-11T19:00:08.869032Z DEBUG build_wheels: maturin::compile: Setting PYO3_PYTHON to /Users/nilleb/dev/learnrs/fib/.venv/bin/python
+2025-05-11T19:00:08.869036Z DEBUG build_wheels: maturin::compile: Running env -u CARGO PYO3_ENVIRONMENT_SIGNATURE="cpython-3.12-64bit" PYO3_PYTHON="/Users/nilleb/dev/learnrs/fib/.venv/bin/python" PYTHON_SYS_EXECUTABLE="/Users/nilleb/dev/learnrs/fib/.venv/bin/python" "cargo" "rustc" "--message-format" "json-render-diagnostics" "-vv" "--manifest-path" "/Users/nilleb/dev/learnrs/fib/Cargo.toml" "--lib" "--" "-C" "link-arg=-undefined" "-C" "link-arg=dynamic_lookup" "-C" "link-args=-Wl,-install_name,@rpath/fib_rs.cpython-312-darwin.so"
+warning: unused manifest key: example.0.dependencies
+       Fresh once_cell v1.21.3
+       Fresh unicode-ident v1.0.18
+       Fresh autocfg v1.4.0
+       Fresh heck v0.5.0
+       Fresh unindent v0.2.4
+       Fresh indoc v2.0.6
+       Fresh cfg-if v1.0.0
+       Fresh target-lexicon v0.13.2
+       Fresh proc-macro2 v1.0.95
+       Fresh libc v0.2.172
+       Fresh quote v1.0.40
+       Fresh memoffset v0.9.1
+       Fresh pyo3-build-config v0.24.2
+       Fresh syn v2.0.101
+       Fresh pyo3-macros-backend v0.24.2
+       Fresh pyo3-ffi v0.24.2
+       Fresh pyo3-macros v0.24.2
+       Fresh pyo3 v0.24.2
+       Fresh fib v0.1.0 (/Users/nilleb/dev/learnrs/fib)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+2025-05-11T19:00:08.891230Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: Ctx: Ctx { container: Big, le: Little }    
+2025-05-11T19:00:08.891249Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: Mach-o header: Header { magic: 0xfeedfacf, cputype: 16777228, cpusubtype: 0x0, filetype: "DYLIB", ncmds: 16, sizeofcmds: 2016, flags: 0x900085, reserved: 0x0 }    
+2025-05-11T19:00:08.891253Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 0 - LoadCommand { offset: 32, command: Segment64(SegmentCommand64 { cmd: 25, cmdsize: 632, segname: [95, 95, 84, 69, 88, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], vmaddr: 0, vmsize: 540672, fileoff: 0, filesize: 540672, maxprot: 5, initprot: 5, nsects: 7, flags: 0 }) }    
+2025-05-11T19:00:08.891296Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 1 - LoadCommand { offset: 664, command: Segment64(SegmentCommand64 { cmd: 25, cmdsize: 232, segname: [95, 95, 68, 65, 84, 65, 95, 67, 79, 78, 83, 84, 0, 0, 0, 0], vmaddr: 540672, vmsize: 32768, fileoff: 540672, filesize: 32768, maxprot: 3, initprot: 3, nsects: 2, flags: 16 }) }    
+2025-05-11T19:00:08.891298Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 2 - LoadCommand { offset: 896, command: Segment64(SegmentCommand64 { cmd: 25, cmdsize: 632, segname: [95, 95, 68, 65, 84, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], vmaddr: 573440, vmsize: 16384, fileoff: 573440, filesize: 16384, maxprot: 3, initprot: 3, nsects: 7, flags: 0 }) }    
+2025-05-11T19:00:08.891367Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 3 - LoadCommand { offset: 1528, command: Segment64(SegmentCommand64 { cmd: 25, cmdsize: 72, segname: [95, 95, 76, 73, 78, 75, 69, 68, 73, 84, 0, 0, 0, 0, 0, 0], vmaddr: 589824, vmsize: 327680, fileoff: 589824, filesize: 319296, maxprot: 1, initprot: 1, nsects: 0, flags: 0 }) }    
+2025-05-11T19:00:08.891374Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 4 - LoadCommand { offset: 1600, command: IdDylib(DylibCommand { cmd: 13, cmdsize: 64, dylib: Dylib { name: 24, timestamp: 1, current_version: 0, compatibility_version: 0 } }) }    
+2025-05-11T19:00:08.891377Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 5 - LoadCommand { offset: 1664, command: DyldInfoOnly(DyldInfoCommand { cmd: 2147483682, cmdsize: 48, rebase_off: 589824, rebase_size: 696, bind_off: 590520, bind_size: 216, weak_bind_off: 0, weak_bind_size: 0, lazy_bind_off: 590736, lazy_bind_size: 2464, export_off: 593200, export_size: 32 }) }    
+2025-05-11T19:00:08.891385Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 6 - LoadCommand { offset: 1712, command: Symtab(SymtabCommand { cmd: 2, cmdsize: 24, symoff: 595720, nsyms: 7067, stroff: 709640, strsize: 192264 }) }    
+2025-05-11T19:00:08.891388Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 7 - LoadCommand { offset: 1736, command: Dysymtab(DysymtabCommand { cmd: 11, cmdsize: 80, ilocalsym: 0, nlocalsym: 6955, iextdefsym: 6955, nextdefsym: 1, iundefsym: 6956, nundefsym: 111, tocoff: 0, ntoc: 0, modtaboff: 0, nmodtab: 0, extrefsymoff: 0, nextrefsyms: 0, indirectsymoff: 708792, nindirectsyms: 212, extreloff: 0, nextrel: 0, locreloff: 0, nlocrel: 0 }) }    
+2025-05-11T19:00:08.891403Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 8 - LoadCommand { offset: 1816, command: Uuid(UuidCommand { cmd: 27, cmdsize: 24, uuid: [9, 92, 250, 214, 83, 117, 51, 72, 142, 217, 4, 230, 246, 71, 168, 163] }) }    
+2025-05-11T19:00:08.891407Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 9 - LoadCommand { offset: 1840, command: BuildVersion(BuildVersionCommand { cmd: 50, cmdsize: 32, platform: 1, minos: 984065, sdk: 984064, ntools: 1 }) }    
+2025-05-11T19:00:08.891409Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 10 - LoadCommand { offset: 1872, command: SourceVersion(SourceVersionCommand { cmd: 42, cmdsize: 16, version: 0 }) }    
+2025-05-11T19:00:08.891411Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 11 - LoadCommand { offset: 1888, command: LoadDylib(DylibCommand { cmd: 12, cmdsize: 56, dylib: Dylib { name: 24, timestamp: 2, current_version: 458752, compatibility_version: 458752 } }) }    
+2025-05-11T19:00:08.891414Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 12 - LoadCommand { offset: 1944, command: LoadDylib(DylibCommand { cmd: 12, cmdsize: 56, dylib: Dylib { name: 24, timestamp: 2, current_version: 88539136, compatibility_version: 65536 } }) }    
+2025-05-11T19:00:08.891429Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 13 - LoadCommand { offset: 2000, command: FunctionStarts(LinkeditDataCommand { cmd: 38, cmdsize: 16, dataoff: 593232, datasize: 2488 }) }    
+2025-05-11T19:00:08.891432Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 14 - LoadCommand { offset: 2016, command: DataInCode(LinkeditDataCommand { cmd: 41, cmdsize: 16, dataoff: 595720, datasize: 0 }) }    
+2025-05-11T19:00:08.891434Z DEBUG build_wheels:warn_missing_py_init: goblin::mach: 15 - LoadCommand { offset: 2032, command: CodeSignature(LinkeditDataCommand { cmd: 29, cmdsize: 16, dataoff: 901904, datasize: 7216 }) }    
+2025-05-11T19:00:08.891457Z  INFO build_wheels:warn_missing_py_init: maturin::compile: close time.busy=2.07ms time.idle=1.21µs
+2025-05-11T19:00:08.915192Z DEBUG build_wheels: maturin::module_writer: Adding fib-0.1.0.dist-info/METADATA
+2025-05-11T19:00:08.915289Z DEBUG build_wheels: maturin::module_writer: Adding fib-0.1.0.dist-info/WHEEL
+2025-05-11T19:00:08.915340Z DEBUG build_wheels:write_bindings_module: maturin::module_writer: Adding fib_rs/__init__.py
+2025-05-11T19:00:08.915376Z DEBUG build_wheels:write_bindings_module: maturin::module_writer: Adding fib_rs/fib_rs.cpython-312-darwin.so from /Users/nilleb/dev/learnrs/fib/target/debug/libfib_rs.dylib
+2025-05-11T19:00:08.934991Z  INFO build_wheels:write_bindings_module: maturin::module_writer: close time.busy=19.7ms time.idle=874ns
+2025-05-11T19:00:08.935014Z DEBUG build_wheels: maturin::module_writer: Adding fib-0.1.0.dist-info/RECORD
+📦 Built wheel for CPython 3.12 to /var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/.tmpoQJqgT/fib-0.1.0-cp312-cp312-macosx_15_0_arm64.whl
+2025-05-11T19:00:08.935241Z  INFO build_wheels: maturin::build_context: close time.busy=66.3ms time.idle=292ns
+✏️ Setting installed package as editable
+2025-05-11T19:00:08.972846Z DEBUG install_wheel:configure_as_editable: maturin::develop: running "uv" "pip" "show" "--files" "fib" wheel_filename=/var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/.tmpoQJqgT/fib-0.1.0-cp312-cp312-macosx_15_0_arm64.whl
+2025-05-11T19:00:08.979508Z  INFO install_wheel:configure_as_editable: maturin::develop: close time.busy=11.4ms time.idle=750ns wheel_filename=/var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/.tmpoQJqgT/fib-0.1.0-cp312-cp312-macosx_15_0_arm64.whl
+2025-05-11T19:00:08.979525Z  INFO install_wheel: maturin::develop: close time.busy=44.3ms time.idle=750ns wheel_filename=/var/folders/55/3fj_pz0504z72ml1p4gh593c0000gn/T/.tmpoQJqgT/fib-0.1.0-cp312-cp312-macosx_15_0_arm64.whl
+🛠 Installed fib-0.1.0
