@@ -8,6 +8,21 @@ I provide the sample shell scripts to reproduce the experience, and I provide a 
 
 Have fun, hope this helps!
 
+## comparison rustimport vs pyo3/maturin
+
+- in pyo3/maturin you need an extra `compile`step in your workflow; in rustimport the `compile` is automated/happens transparently
+- just include your rs file and `import rustimport.import_hook` and you're set
+- /!\ type hinting is missing in rustimport
+- a .so is dynamically generated on first execution, then incrementally re-compiled
+- rustimport can be configured into depth to achieve what you need
+  - `//:`
+    - dependencies
+    - package version
+  - `//d:`
+    - monitor other files to include in rebuild
+  - release builds (opposed to JIT builds)
+  - use in jupyter with `%rustimport`
+
 ## references
 
 - https://pyo3.rs/v0.24.2/building-and-distribution#manual-builds
