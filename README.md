@@ -25,7 +25,7 @@ Have fun, hope this helps!
 
 ## references
 
-- https://pyo3.rs/v0.24.2/building-and-distribution#manual-builds
+- https://pyo3.rs/v0.29.3/building-and-distribution#manual-builds
 - https://github.com/PyO3/pyo3/discussions/2271
 - https://github.com/PyO3/pyo3/issues/1800
 - https://docs.astral.sh/uv/reference/cli/#uv-venv
